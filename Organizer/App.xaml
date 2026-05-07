@@ -4,16 +4,23 @@
              xmlns:local="clr-namespace:Organizer"
              xmlns:viewModel="clr-namespace:Organizer.ViewModels"
              xmlns:view="clr-namespace:Organizer.Views"
+             xmlns:converters="clr-namespace:Organizer.Converters"
              StartupUri="MainWindow.xaml">
+    
     <Application.Resources>
         <ResourceDictionary>
+            
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Themes/MenuBar/MenuButtonTheme.xaml"/>
                 <ResourceDictionary Source="/Themes/MenuBar/MainButtonTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            
             <DataTemplate DataType="{x:Type viewModel:ToDoListViewModel}">
                 <view:ToDoListView/>
             </DataTemplate>
+
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            
         </ResourceDictionary>
     </Application.Resources>
 </Application>

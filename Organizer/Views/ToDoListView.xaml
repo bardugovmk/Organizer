@@ -3,10 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Organizer.Views"
+             xmlns:local="clr-namespace:Organizer.Views" xmlns:viewModel="clr-namespace:Organizer.ViewModels"
              mc:Ignorable="d" 
              d:DesignHeight="450" 
              d:DesignWidth="800">
+    
     <Grid>
         <Border Background="White"
                 Grid.Column="1"
@@ -23,19 +24,20 @@
                         Grid.Row="0"
                         Height="1" 
                         VerticalAlignment="Bottom"/>
-                
-                <TextBox Name="FindTextBox" 
-                         Height="25" 
-                         Width="200" 
-                         Margin="5,0,0,0" 
-                         VerticalAlignment="Center" 
-                         BorderThickness="1" 
-                         BorderBrush="#E0E0E0" 
-                         Grid.Row="0" 
-                         HorizontalAlignment="Left"/>
+
+                <TextBox Height="25"
+                         Width="200"
+                         Margin="5,0,0,0"
+                         VerticalAlignment="Center"
+                         BorderThickness="1"
+                         BorderBrush="#E0E0E0"
+                         Grid.Row="0"
+                         HorizontalAlignment="Left"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
 
                 <Button Height="25" 
                         Content="Add Task" 
+                        Command="{Binding AddTaskCommand}"
                         Width="100" 
                         VerticalContentAlignment="Center" 
                         Padding="5" 
@@ -46,60 +48,48 @@
                         BorderBrush="#E0E0E0" 
                         Grid.Row="0"/>
 
-                <WrapPanel Grid.Row="1">
+                <ItemsControl ItemsSource="{Binding TasksView}"
+                              Grid.Row="1">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
 
-                    <Border Height="100"
-                            Width="200"
-                            Background="#5bc3ff"
-                            CornerRadius="10"
-                            Margin="5"
-                            Padding="5">
-                        <WrapPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Height="100"
+                                    Width="200"
+                                    Background="#5bc3ff"
+                                    CornerRadius="10"
+                                    Margin="5"
+                                    Padding="5">
 
-                            <CheckBox VerticalContentAlignment="Center" 
-                                      HorizontalAlignment="Left"/>
-                            <TextBlock Text="Task 1"
-                                       FontSize="26" 
-                                       Width="148"/>
-                            <Button Width="25" 
-                                    Height="25"/>
-                            <TextBlock Text="Description"
-                                       FontSize="12" Height="55" Width="190"/>
-                        </WrapPanel>
-                    </Border>
+                                <StackPanel>
 
-                    <Border Height="100"
-                            Width="200"
-                            Background="#844eff"
-                            CornerRadius="10"
-                            Margin="5"/>
+                                    <CheckBox IsChecked="{Binding IsCompleted}"/>
+                                    <TextBlock Text="{Binding Content}"
+                                               TextWrapping="Wrap"/>
 
-                    <Border Height="100"
-                            Width="200"
-                            Background="#ffc554"
-                            CornerRadius="10"
-                            Margin="5"/>
+                                    <!-- Редактировать -->
+                                    <Button Width="25"
+                                            Height="25"
+                                            Content="✏"
+                                            Margin="0,0,5,0"
+                                            Command="{Binding DataContext.EditTaskCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"/>
 
-                    <Border Height="100"
-                            Width="200"
-                            Background="#4e99ff"
-                            CornerRadius="10"
-                            Margin="5"/>
-
-                    <Border Height="100"
-                            Width="200"
-                            Background="#4eff91"
-                            CornerRadius="10"
-                            Margin="5"/>
-
-                    <Border Height="100"
-                            Width="200"
-                            Background="#ecff4e"
-                            CornerRadius="10"
-                            Margin="5"/>
-                    
-
-                </WrapPanel>
+                                    <!-- Удалить -->
+                                    <Button Width="25"
+                                            Height="25"
+                                            Content="❌"
+                                            Command="{Binding DataContext.RemoveTaskCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
             </Grid>
         </Border>
